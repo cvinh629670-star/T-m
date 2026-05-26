@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Bé Tâm Đáng Yêu Nhất Đời ❤️</title>
+    <style>
+        /* Toàn bộ giao diện màu hồng sến sẩm */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1, #ffc0cb);
+            font-family: 'Courier New', Courier, monospace; /* Kiểu chữ pixel/retro sến một chút */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            color: #d11a5b;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px #fff;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 2px dashed #ff69b4;
+        }
+
+        /* KHU VỰC VẼ MÈO PIXEL BẰNG CSS */
+        .cat-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 40px;
+        }
+
+        /* Chân đế hoặc bóng của mèo */
+        .shadow {
+            position: absolute;
+            bottom: -5px;
+            left: 20px;
+            width: 80px;
+            height: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+        }
+
+        /* Thân mèo */
+        .cat-body {
+            position: absolute;
+            bottom: 10px;
+            left: 25px;
+            width: 70px;
+            height: 60px;
+            background-color: #f5f5f5; /* Mèo trắng xám pixel */
+            border: 4px solid #4a4a4a;
+            border-radius: 15px 15px 10px 10px;
+        }
+
+        /* Đầu mèo */
+        .cat-head {
+            position: absolute;
+            top: -35px;
+            left: 5px;
+            width: 52px;
+            height: 45px;
+            background-color: #f5f5f5;
+            border: 4px solid #4a4a4a;
+            border-radius: 20px 20px 15px 15px;
+        }
+
+        /* Tai mèo */
+        .ear {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 15px solid #4a4a4a;
+            top: -14px;
+        }
+        .ear.left { left: 2px; transform: rotate(-15deg); }
+        .ear.right { right: 2px; transform: rotate(15deg); }
+        
+        .ear-inner {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid #ffb6c1;
+            top: 4px;
+            left: -6px;
+        }
+
+        /* Mắt chớp chớp */
+        .eye {
+            position: absolute;
+            top: 18px;
+            width: 6px;
+            height: 8px;
+            background-color: #4a4a4a;
+            border-radius: 2px;
+            animation: blink 4s infinite;
+        }
+        .eye.left { left: 12px; }
+        .eye.right { right: 12px; }
+
+        /* Má hồng */
+        .blush {
+            position: absolute;
+            top: 24px;
+            width: 8px;
+            height: 4px;
+            background-color: #ff9999;
+            border-radius: 50%;
+        }
+        .blush.left { left: 6px; }
+        .blush.right { right: 6px; }
+
+        /* Đuôi quẩy quẩy */
+        .tail {
+            position: absolute;
+            bottom: 15px;
+            right: -15px;
+            width: 25px;
+            height: 12px;
+            background-color: #f5f5f5;
+            border: 4px solid #4a4a4a;
+            border-radius: 0 10px 10px 0;
+            transform-origin: left center;
+            animation: wag 0.6s ease-in-out infinite alternate;
+        }
+
+        /* Chân mèo */
+        .paw {
+            position: absolute;
+            bottom: -4px;
+            width: 14px;
+            height: 8px;
+            background-color: #f5f5f5;
+            border: 3px solid #4a4a4a;
+            border-radius: 5px 5px 0 0;
+        }
+        .paw.left { left: 10px; }
+        .paw.right { right: 10px; }
+
+        /* NÚT BẤM */
+        .btn-container {
+            position: relative;
+            width: 300px;
+            height: 80px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            position: absolute;
+        }
+
+        #yesBtn {
+            background-color: #ff477e;
+            color: white;
+            left: 20px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff2a65;
+        }
+
+        #noBtn {
+            background-color: #95a5a6;
+            color: white;
+            right: 20px;
+        }
+
+        /* TRÁI TIM SIÊU TO KHỔNG LỒ */
+        #heartContainer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(255, 192, 203, 0.95);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .big-heart {
+            font-size: 10rem;
+            animation: heartbeat 0.8s infinite alternate;
+        }
+
+        .love-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d11a5b;
+            margin-top: 20px;
+            padding: 0 20px;
+        }
+
+        /* HIỆU ỨNG ANIMATION */
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        @keyframes wag {
+            0% { transform: rotate(-10deg); }
+            100% { transform: rotate(30deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes heartbeat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tâm ơi... Anh xin lỗi mà! 🥺</h1>
+    <p>Anh biết lỗi rồi, Tâm đừng giận anh nữa nhé? Yêu Tâm nhất trên đời! 💕</p>
+
+    <div class="cat-container">
+        <div class="shadow"></div>
+        <div class="cat-body">
+            <div class="cat-head">
+                <div class="ear left"><div class="ear-inner"></div></div>
+                <div class="ear-right ear"><div class="ear-inner"></div></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+            </div>
+            <div class="tail"></div>
+            <div class="paw left"></div>
+            <div class="paw right"></div>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button id="yesBtn" onclick="forgive()">Tha lỗi ❤️</button>
+        <button id="noBtn" onmouseover="flyAway()" onclick="flyAway()">Giận! 😡</button>
+    </div>
+
+    <div id="heartContainer">
+        <div class="big-heart">💖</div>
+        <div class="love-text">MOAXX! YÊU TÂM NHIỀU LẮM LẮM LẮM!!! 🥰</div>
+        <p style="margin-top: 20px; font-size: 1rem;">Hết giận rùi nhe, ôm một cái nào! Huggg~</p>
+    </div>
+
+    <script>
+        // Hàm làm nút "Giận" nhảy đi chỗ khác
+        function flyAway() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Tính toán khoảng cách ngẫu nhiên nhưng không văng ra khỏi màn hình
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            
+            // Chuyển nút sang trạng thái fixed để bay tự do toàn màn hình
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Hàm khi bấm "Tha lỗi"
+        function forgive() {
+            document.getElementById('heartContainer').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
